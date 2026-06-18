@@ -23,4 +23,21 @@ public class PhiSQLCompletionTest extends BasePlatformTestCase {
         assertNotNull("expected a completion popup", items);
         assertTrue("entity types should be offered after REDACT: " + items, items.contains("SSN"));
     }
+
+    public void testPredicateOfferedAfterWhere() {
+        myFixture.configureByText("p.phisql", "REDACT SSN WITH MASK WHERE <caret>");
+        myFixture.completeBasic();
+        List<String> items = myFixture.getLookupElementStrings();
+        assertNotNull("expected a completion popup", items);
+        assertTrue("predicates should be offered after WHERE: " + items, items.contains("CONFIDENCE"));
+    }
+
+    public void testKeywordsOfferedAtStatementStart() {
+        myFixture.configureByText("p.phisql", "<caret>");
+        myFixture.completeBasic();
+        List<String> items = myFixture.getLookupElementStrings();
+        assertNotNull("expected a completion popup", items);
+        assertTrue("statement keywords should be offered: " + items, items.contains("POLICY"));
+        assertTrue("statement keywords should be offered: " + items, items.contains("REDACT"));
+    }
 }

@@ -1,5 +1,5 @@
 <idea-plugin>
-    <id>ai.philterd.phisql.intellij</id>
+    <id>ai.philterd.phisql</id>
     <name>PhiSQL</name>
     <vendor email="support@philterd.ai" url="https://philterd.ai">Philterd</vendor>
 
