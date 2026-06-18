@@ -1,0 +1,17 @@
+# Gradle
+.gradle/
+build/
+
+# IntelliJ Platform Gradle Plugin cache
+.intellijPlatform/
+
+# Local verification scratch (not part of the build)
+.verify/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# OS
+.DS_Store

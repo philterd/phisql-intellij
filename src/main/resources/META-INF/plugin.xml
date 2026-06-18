@@ -1,0 +1,65 @@
+<idea-plugin>
+    <id>ai.philterd.phisql.intellij</id>
+    <name>PhiSQL</name>
+    <vendor email="support@philterd.ai" url="https://philterd.ai">Philterd</vendor>
+
+    <description><![CDATA[
+        <p>Editor support for <b>PhiSQL</b>, the declarative query language for PII
+        privacy operations in the <a href="https://philterd.ai">Philterd</a> toolkit.</p>
+        <ul>
+            <li>Syntax highlighting for all PhiSQL v1.0 grammar productions</li>
+            <li>Autocomplete for keywords, entity types, strategies, predicates, and validators</li>
+            <li>Hover documentation sourced from the PhiSQL spec catalog</li>
+            <li>Inline validation: parse errors and catalog/schema validation errors</li>
+        </ul>
+        <p>Highlighting, completion, hover, and validation data are generated from the
+        canonical PhiSQL grammar and catalog artifacts, so they stay in lock-step
+        with the language specification.</p>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType
+                name="PhiSQL"
+                implementationClass="ai.philterd.phisql.intellij.PhiSQLFileType"
+                fieldName="INSTANCE"
+                language="PhiSQL"
+                extensions="phisql"/>
+
+        <lang.parserDefinition
+                language="PhiSQL"
+                implementationClass="ai.philterd.phisql.intellij.psi.PhiSQLParserDefinition"/>
+
+        <lang.syntaxHighlighterFactory
+                language="PhiSQL"
+                implementationClass="ai.philterd.phisql.intellij.highlight.PhiSQLSyntaxHighlighterFactory"/>
+
+        <colorSettingsPage
+                implementation="ai.philterd.phisql.intellij.highlight.PhiSQLColorSettingsPage"/>
+
+        <completion.contributor
+                language="PhiSQL"
+                implementationClass="ai.philterd.phisql.intellij.completion.PhiSQLCompletionContributor"/>
+
+        <lang.documentationProvider
+                language="PhiSQL"
+                implementationClass="ai.philterd.phisql.intellij.doc.PhiSQLDocumentationProvider"/>
+
+        <annotator
+                language="PhiSQL"
+                implementationClass="ai.philterd.phisql.intellij.annotate.PhiSQLAnnotator"/>
+
+        <annotator
+                language="PhiSQL"
+                implementationClass="ai.philterd.phisql.intellij.annotate.PhiSQLSyntaxErrorAnnotator"/>
+
+        <lang.commenter
+                language="PhiSQL"
+                implementationClass="ai.philterd.phisql.intellij.PhiSQLCommenter"/>
+
+        <lang.braceMatcher
+                language="PhiSQL"
+                implementationClass="ai.philterd.phisql.intellij.PhiSQLBraceMatcher"/>
+    </extensions>
+</idea-plugin>
